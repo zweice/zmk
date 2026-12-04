@@ -39,6 +39,9 @@ if ((NOT CONFIG_ZMK_SPLIT) OR CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
   target_sources(app PRIVATE src/hid.c)
   target_sources(app PRIVATE src/behaviors/behavior_key_press.c)
   target_sources_ifdef(CONFIG_ZMK_BEHAVIOR_KEY_TOGGLE app PRIVATE src/behaviors/behavior_key_toggle.c)
+  target_sources_ifdef(CONFIG_ZMK_BEHAVIOR_KEEP_AWAKE app PRIVATE src/behaviors/behavior_keep_awake.c)
+  target_sources_ifdef(CONFIG_ZMK_BEHAVIOR_STATUS_INFO app PRIVATE src/behaviors/behavior_status_info.c)
+  target_sources_ifdef(CONFIG_ZMK_BEHAVIOR_KB_CLOCK app PRIVATE src/behaviors/behavior_kb_clock.c)
   target_sources(app PRIVATE src/behaviors/behavior_hold_tap.c)
   target_sources(app PRIVATE src/behaviors/behavior_sticky_key.c)
   target_sources(app PRIVATE src/behaviors/behavior_caps_word.c)
@@ -97,6 +100,11 @@ add_subdirectory(src/display/)
 
 
 add_subdirectory_ifdef(CONFIG_ZMK_NRF_24G_ECB src/24G)
+if(CONFIG_ZMK_NRF_24G)
+  # in-order retransmission on top of the closed 2.4G lib, see src/24g_arq.c
+  target_sources(app PRIVATE src/24g_arq.c)
+  zephyr_ld_options(-Wl,--wrap=ring_buf_get)
+endif()
 zephyr_library_include_directories(src/24G)
 
 

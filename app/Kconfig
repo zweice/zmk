@@ -613,6 +613,13 @@ source "subsys/logging/Kconfig.template.log_config"
 rsource "boards/Kconfig"
 rsource "boards/shields/*/Kconfig.defconfig"
 rsource "boards/shields/*/Kconfig.shield"
+# Keychron keeps its 2025 hardware revisions ("n" shields: b1n/b2n/b6n) two
+# directories deep, where the line above never finds them. Without them the
+# revision-specific code (SHIELD_KEYCHRON_B1_US_N etc.: matrix ghosting fix
+# EN_FIX_CAPS_ALT_DEL, adaptive NKRO, version info) silently stays off.
+# Only the "n" shields are added: sourcing the original shields too would
+# change their VIA build date and wipe the stored layout on older keyboards.
+rsource "boards/shields/keychron/*n/*/Kconfig.shield"
 
 osource "$(ZMK_CONFIG)/boards/shields/*/Kconfig.defconfig"
 osource "$(ZMK_CONFIG)/boards/shields/*/Kconfig.shield"

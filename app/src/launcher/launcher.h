@@ -198,6 +198,12 @@ enum{
 #define QMK_BUILDDATE "2024-05-10"
 #elif CONFIG_SHIELD_KEYCHRON_B2_KR
 #define QMK_BUILDDATE "2024-08-21" 
+#elif CONFIG_USB_DEVICE_PID == 0x0711
+/* Original B1 Pro (its shield options are never sourced, see app/Kconfig): keep
+ * the VIA magic it was built with before Keychron's 2026-09 update. The magic
+ * is derived from this date; a different value makes via_init() treat the
+ * stored layout as invalid and reset it on the next flash. */
+#define QMK_BUILDDATE "2024-05-27"
 #else
 #define QMK_BUILDDATE "2025-08-22" 
 #endif 
