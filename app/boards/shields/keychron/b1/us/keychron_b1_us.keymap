@@ -102,22 +102,13 @@
             bindings = <&out OUT_BAT>;
         };
 
-        /* Keep-awake: Fn + ] toggles it (blue LED solid while on).
-         * Taps F24 every 30 s and stops after the time limit chosen with
-         * Fn + [ (USB and wireless alike). */
+        /* Keep-awake: Fn + ] toggles it (blue LED solid while on), no time limit.
+         * Taps F24 after 15 s without a key press, then every 15 s. */
         combo_keep_awake {
             timeout-ms = <1000>;
             layers = <1 3>;
             key-positions = <40>; // ]
             bindings = <&keep_awake KA_TOG>;
-        };
-        /* Fn + [ cycles the time limit 10 -> 30 -> 60 min -> unlimited.
-         * Blue LED blinks 1/2/3/4 times to confirm. Saved across reboots. */
-        combo_keep_awake_limit {
-            timeout-ms = <1000>;
-            layers = <1 3>;
-            key-positions = <39>; // [
-            bindings = <&keep_awake KA_CYCLE>;
         };
 
         /* Fn + - types a status line: battery, connection, uptime, keep-awake */

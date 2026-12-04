@@ -121,20 +121,10 @@ static void build_status(char *buf, size_t size) {
 
 #if IS_ENABLED(CONFIG_ZMK_BEHAVIOR_KEEP_AWAKE)
     /* keep-awake */
-    uint16_t limit = zmk_keep_awake_limit_min();
     if (!zmk_keep_awake_is_active()) {
-        if (limit) {
-            p = append(buf, size, p, " | Keep-awake off (limit %u min)", limit);
-        } else {
-            p = append(buf, size, p, " | Keep-awake off (no limit)");
-        }
+        p = append(buf, size, p, " | Keep-awake off");
     } else {
-        int32_t left = zmk_keep_awake_remaining_min();
-        if (left >= 0) {
-            p = append(buf, size, p, " | Keep-awake on, %d of %u min left", left, limit);
-        } else {
-            p = append(buf, size, p, " | Keep-awake on, no limit");
-        }
+        p = append(buf, size, p, " | Keep-awake on");
         p = append(buf, size, p, ", %u taps", zmk_keep_awake_taps());
     }
 #endif
